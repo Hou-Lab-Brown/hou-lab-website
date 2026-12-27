@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit | Hou Lab</title>
+<meta name="robots" content="noindex">
+<!-- Only this site's own scripts may run here, and data may only go to GitHub. This protects the access key. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600&family=Libre+Franklin:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<div id="bar">
+  <div class="set" id="pages" role="group" aria-label="Page"><button data-page="home">Home</button><button data-page="research">Research</button><button data-page="people">People</button></div>
+  <div class="set" id="format" role="group" aria-label="Text"><button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i>I</i></button><button data-cmd="link">Link</button><button data-cmd="insertUnorderedList">List</button></div>
+  <div class="set"><button id="undo">Undo</button><button id="redo">Redo</button></div>
+  <div class="set" id="view" role="group" aria-label="View"><button data-view="edit" class="on">Edit</button><button data-view="preview">Preview</button><button data-view="phone">Phone</button></div>
+  <span id="status" role="status"></span>
+  <button id="save">Save</button>
+</div>
+<main>
+  <div id="stage"><iframe id="site" title="Website"></iframe></div>
+  <aside id="panel" aria-label="Settings"></aside>
+</main>
+<dialog id="dialog"></dialog>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic" hidden>
+<script type="module" src="edit.js"></script>
+</body>
+</html>

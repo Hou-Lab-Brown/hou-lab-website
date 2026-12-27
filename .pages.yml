@@ -225,6 +225,64 @@ content:
               - { name: link, label: Link to profile, type: string }
               - { name: on_home, label: Also show on the home page, type: boolean }
 
+  - name: sections
+    label: Extra sections
+    icon: Layers01
+    type: file
+    path: content/sections.yml
+    operations: false
+    fields:
+      - name: sections
+        label: Sections added to the Home and People pages
+        type: object
+        description: Easier to add and arrange on the website itself, at /edit/.
+        list:
+          collapsible: { collapsed: true, summary: '{title} ({page})' }
+        fields:
+          - { name: title, label: Title, type: string }
+          - name: page
+            label: Page
+            type: select
+            required: true
+            default: home
+            options: { values: [{ value: home, label: Home }, { value: people, label: People }] }
+          - name: after
+            label: Place it after
+            type: select
+            required: true
+            default: news
+            options:
+              values:
+                - { value: top, label: The page title }
+                - { value: about, label: Home - About }
+                - { value: research, label: Home - Research }
+                - { value: news, label: Home - Lab News }
+                - { value: pi, label: People - Principal investigator }
+                - { value: collaborators, label: People - Collaborators }
+                - { value: team, label: People - Students and team }
+          - name: background
+            label: Background
+            type: select
+            default: white
+            options: { values: [{ value: white, label: White }, { value: light, label: Light gray }, { value: blue, label: Blue }, { value: black, label: Black }] }
+          - { name: in_menu, label: Show in the Home page menu, type: boolean }
+          - name: blocks
+            label: Text and pictures
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{index}. {type}' }
+            fields:
+              - name: type
+                label: Kind
+                type: select
+                required: true
+                default: text
+                options: { values: [{ value: text, label: Text }, { value: pictures, label: Pictures }] }
+              - { name: text, label: Text, type: rich-text, options: { media: false } }
+              - { name: style, component: picture_style, required: false }
+              - { name: height, component: picture_height }
+              - { name: figures, component: figure_list, list: { collapsible: { collapsed: true, summary: '{index}. {caption}' } } }
+
   - name: site
     label: Home page and contact
     icon: Home01
