@@ -1,0 +1,85 @@
+title: Develop biophysical model to study cell migration within various microenvironment
+menu_label: Biophysical models
+order: 3
+home:
+  summary: We developed a biophysical model to simulate cell migration on the substrate with stiffness gradients, and the motor–clutch-based model predicted cell migration occurs towards areas of ‘optimal stiffness’, where cells can generate maximal traction.
+  style: figures
+  height: 180
+  figures:
+  - image: /images/durotaxis-gel.png
+    caption: U251 glioma cells migrated toward the soft region of gels
+  - image: /images/simulator-stiffness.png
+    caption: Cell migration simulator with patterned stiffnesses in C++ code
+  - image: /images/rhoa-activity.png
+    caption: RhoA activity oscillated along with migration speed
+  - image: /images/1d-model.png
+    caption: 1D-CMS with motor number proportional to GEF activity
+sections:
+- text: In this project, we collaborated with Dr. Ivaska and Dr. Isomursu, and we discovered the directed migration of U-251MG glioma cells towards less stiff regions, a novel phenomena termed “negative durotaxis.” We developed a biophysical model to simulate cell migration on the substrate with stiffness gradients, and the motor–clutch-based model predicted cell migration occurs towards areas of ‘optimal stiffness’, where cells can generate maximal traction. We further validated the biophysical model predictions and discovered key molecular mechanisms that drive “negative durotaxis.”
+  style: figures
+  height: 170
+  groups:
+  - label: Experiment
+    figures:
+    - image: /images/durotaxis-gel.png
+      caption: U251 glioma cells migrated toward the soft region of gels
+    - image: /images/durotaxis-accumulation.png
+      caption: Cells accumulated to softer region in 2 days
+    - image: /images/durotaxis-direction.png
+      caption: Cell migrated toward the softer region
+  - label: Model
+    figures:
+    - image: /images/simulator-stiffness.png
+      caption: Cell migration simulator with patterned stiffnesses in C++ code
+    - image: /images/simulated-softer-region.png
+      caption: Cells migrated toward softer region
+- text: Dr. Adebowale and Dr. Chaudhuri discovered that cancer cells migrate minimally on substrates with an elastic modulus of 2 kPa that are elastic or exhibit viscoelastic with slow stress relaxation, but migrate robustly on 2-kPa substrates that exhibit viscoelastic with fast stress relaxation. We developed a biophysical model to simulate cell migration on viscoelastic substrates, and the motor–clutch model predicted the observed impact of substrate stress relaxation on cell migration and filopodia dynamics.
+  style: figures
+  height: 170
+  groups:
+  - label: Experiment
+    figures:
+    - image: /images/gel-relaxation.png
+      caption: Viscoelastic gels with fast and slow relaxing time
+    - image: /images/fibrosarcoma-speed.png
+      caption: Fibrosarcoma cells migrated faster on fast relaxing gel
+  - label: Model
+    figures:
+    - image: /images/simulator-viscoelastic.png
+      caption: Cell migration simulator with viscoelastic substrate
+    - image: /images/simulated-speed.png
+      caption: Simulation reproduces faster migration on fast relaxing gels
+    - image: /images/simulated-protrusion.png
+      caption: Simulation predicts longer protrusion lifetime on fast-relaxing gels
+- text: Dr. Lee and Dr. Levchenko discovered that physically confined cancer cell migration exhibited a periodic motion, which is mediated by cyclic changes in the activity of a small GTPase RhoA and dependent on the oscillatory changes in the activity and abundance of the RhoA guanine nucleotide exchange factor, GEF-H1. We developed a 1D biophysical model and the motor-clutch-based model predicted the periodic 1D cell migration and protrusion dynamics.
+  style: figures
+  height: 190
+  groups:
+  - label: Experiment
+    figures:
+    - image: /images/melanoma-channel.png
+      caption: Melanoma cell migrated periodically in 1D channel
+    - image: /images/rhoa-activity.png
+      caption: RhoA activity oscillated along with migration speed
+  - label: Model
+    figures:
+    - image: /images/1d-model.png
+      caption: 1D-CMS with motor number proportional to GEF activity
+    - image: /images/predicted-gef-speed.png
+      caption: Predicted cell speed oscillated along with GEF activity
+- text: We discovered that a cone-shaped force distribution can describe the observed displacements of hydrogels deformed by adherent U251 glioma cells. Also, we developed a biophysical model with spatially distributed clutches in the motor-clutch system, and the model predicted the experimentally observed adhesion radius increasing linearly with the cell protrusion force.
+  style: figures
+  height: 180
+  groups:
+  - label: Model
+    figures:
+    - image: /images/distributed-clutches.png
+      caption: Distributed clutches in the motor-clutch model
+      width: wide
+    - image: /images/cone-force.png
+      caption: Simulated cone-shape force distribution
+  - label: Model and experiment
+    figures:
+    - image: /images/cone-fit.png
+      caption: Cone-shape adhesion best fit experiments
+ongoing: []

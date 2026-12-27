@@ -1,0 +1,38 @@
+title: Develop multiphase finite element model to study cell and tissue mechanism and physiology under deformation
+menu_label: Finite element models
+order: 4
+home:
+  summary: With the recent implementation of multiphasic materials in the open-source finite element (FE) software FEBio, three-dimensional (3D) models of cells embedded within the tissue may now be analyzed, accounting for porous solid matrix deformation, transport of interstitial fluid and solutes, membrane potential, and reactions.
+  style: figures
+  height: 180
+  figures:
+  - image: /images/multiphasic-material.png
+    caption: Multiphasic material (Ateshian, BMM, 2007)
+  - image: /images/multiscale-model.png
+    caption: Multiscale and multiphasic cell-tissue model
+  - image: /images/flow-in-tissue.png
+    caption: Fluid flow in tissue
+  - image: /images/flow-around-cell.png
+    caption: Fluid flow around cell
+sections:
+- text: With the recent implementation of multiphasic materials in the open-source finite element (FE) software FEBio, three-dimensional (3D) models of cells embedded within the tissue may now be analyzed, accounting for porous solid matrix deformation, transport of interstitial fluid and solutes, membrane potential, and reactions. The cell membrane is a critical component in cell models, which selectively regulates the transport of fluid and solutes in the presence of large concentration and electric potential gradients, while also facilitating the transport of various proteins. The cell membrane is much thinner than the cell; therefore, in an FE environment, shell elements formulated as two-dimensional (2D) surfaces in 3D space would be preferred for modeling the cell membrane, for the convenience of mesh generation from image-based data, especially for convoluted membranes. This study presents a novel formulation of multiphasic shell elements and its implementation in FEBio. This formulation was verified against classical models of cell physiology and validated against reported experimental measurements in chondrocytes. This implementation of passive transport of fluid and solutes across multiphasic membranes makes it possible to model the biomechanics of isolated cells or cells embedded in their extracellular matrix (ECM), accounting for solvent and solute transport.
+  style: figures
+  height: 170
+  groups:
+  - label: Tissue
+    figures:
+    - image: /images/multiphasic-material.png
+      caption: Multiphasic material (Ateshian, BMM, 2007)
+    - image: /images/multiscale-model.png
+      caption: Multiscale and multiphasic cell-tissue model
+    - image: /images/flow-in-tissue.png
+      caption: Fluid flow in tissue
+  - label: Cell
+    figures:
+    - image: /images/flow-around-cell.png
+      caption: Fluid flow around cell
+    - image: /images/electrical-potential.png
+      caption: Electrical potential around cell
+    - image: /images/febio.png
+      caption: FEBio.org
+ongoing: []

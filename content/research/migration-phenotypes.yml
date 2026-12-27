@@ -1,0 +1,41 @@
+title: Mechanosensitive migration phenotypes define glioblastoma heterogeneity, spatial invasion, and clinical outcomes
+menu_label: Migration phenotypes
+order: 2
+home:
+  summary: Phenotype-specific mechanosensitivity provides a mechanobiological framework for understanding glioblastoma invasion, recurrence, and clinical outcomes, with potential applications in patient stratification and targeted therapy.
+  style: figures
+  height: 300
+  figures:
+  - image: /images/ex-vivo-migration.png
+    caption: Patient-derived ex vivo migration
+    width: wide
+  - image: /images/13-gene-signature.png
+    caption: 13-gene migration signature
+    width: narrow
+  - image: /images/spatial-organization.png
+    caption: Spatial organization in patient tumors
+    width: extra
+sections:
+- text: |-
+    - **Functional heterogeneity:** Patient-derived glioblastoma cells exhibit fast-migrating (FM) and slow-migrating (SM) phenotypes with distinct mechanosensitivity and responses to motor–clutch perturbations.
+    - **Molecular signature:** A 13-gene migration signature captures FM and SM phenotypes and is associated with cell motility, histological invasion, and patient survival.
+    - **Spatial heterogeneity:** Multi-region single-nucleus RNA sequencing reveals FM-like cell enrichment at the invasive tumor edge and SM-like cell predominance within the tumor core.
+    - **Mechanical microenvironment:** Magnetic resonance elastography reveals elevated tissue stiffness at the invasive edge, corresponding to the optimal stiffness for FM cell migration.
+    - **Clinical implications:** Phenotype-specific mechanosensitivity provides a mechanobiological framework for understanding glioblastoma invasion, recurrence, and clinical outcomes, with potential applications in patient stratification and targeted therapy.
+  style: figures
+  height: 340
+  groups:
+  - label: ''
+    figures:
+    - image: /images/ex-vivo-migration.png
+      caption: Patient-derived ex vivo migration
+      width: wide
+    - image: /images/13-gene-signature.png
+      caption: 13-gene migration signature
+      width: narrow
+    - image: /images/spatial-organization.png
+      caption: Spatial organization in patient tumors
+      width: extra
+ongoing:
+- title: '*Ex vivo* glioblastoma migration phenotypes define clinical recurrence and tumor heterogeneity'
+  note: Manuscript under revision

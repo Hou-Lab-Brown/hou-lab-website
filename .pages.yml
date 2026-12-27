@@ -1,0 +1,241 @@
+# Editing forms for Pages CMS (app.pagescms.org). Field names must match the files in content/ and build.mjs.
+media:
+  input: content/images
+  output: /images
+  label: Pictures
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+  maxsize: 10MB
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      create: 'Add {path}'
+      update: 'Edit {path}'
+      delete: 'Delete {path}'
+
+components:
+  figure_list:
+    label: Pictures
+    type: object
+    fields:
+      - { name: image, label: Picture, type: image, required: true }
+      - { name: caption, label: Caption, type: string }
+      - { name: alt, label: Description for blind visitors, type: string, description: Optional. The caption is used if this is empty. }
+      - name: width
+        label: Width
+        type: select
+        description: Optional. How much room the picture gets next to its neighbors.
+        options:
+          values:
+            - { value: narrow, label: Narrow }
+            - { value: normal, label: Normal }
+            - { value: wide, label: Wide }
+            - { value: extra, label: Extra wide }
+  picture_style:
+    label: Kind of pictures
+    type: select
+    required: true
+    default: figures
+    options:
+      values:
+        - { value: figures, label: Figures and diagrams (never cropped) }
+        - { value: photos, label: Photos (cropped to fill the space) }
+  picture_height:
+    label: Picture height
+    type: number
+    default: 180
+    description: 180 suits most figures. Use 300 or more for photos and detailed diagrams.
+    options: { min: 80, max: 600 }
+
+content:
+  - name: news
+    label: News
+    icon: News01
+    type: collection
+    path: content/news
+    format: yaml
+    filename: '{fields.date}-{primary}.yml'
+    create: { label: Add news }
+    view:
+      primary: title
+      fields: [title, date]
+      sort: [date, title]
+      search: [title, body]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Short title, type: string, required: true, description: Only used in this list. Visitors do not see it. }
+      - { name: date, label: Date, type: date, required: true, description: 'The site shows the month and year, newest first.' }
+      - { name: body, label: News, type: rich-text, required: true, options: { media: false } }
+      - { name: details, label: Small print, type: rich-text, description: 'Optional. Smaller gray text below, such as a citation or author list.', options: { media: false } }
+      - { name: photo, label: Photo, type: image }
+      - { name: photo_alt, label: Photo description, type: string, description: One sentence for visitors who cannot see the photo. }
+      - name: photo_size
+        label: Photo size
+        type: select
+        default: medium
+        options:
+          values:
+            - { value: small, label: Small (good for tall photos) }
+            - { value: medium, label: Medium }
+            - { value: full, label: Full width (good for diagrams) }
+
+  - name: publications
+    label: Publications
+    icon: Book02
+    type: collection
+    path: content/publications
+    format: yaml
+    filename: '{fields.date}-{primary}.yml'
+    create: { label: Add publication }
+    view:
+      primary: title
+      fields: [title, area, date]
+      sort: [date, title, area]
+      search: [title, citation]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Short title, type: string, required: true, description: Only used in this list. Visitors do not see it. }
+      - { name: date, label: Date, type: date, required: true, description: 'Only used to put the newest first, so an approximate day is fine.' }
+      - name: area
+        label: Research area
+        type: reference
+        required: true
+        description: The publication appears under this area on the Research page.
+        options: { collection: research, value: '{basename}', label: '{fields.menu_label}', search: 'fields.menu_label,title' }
+      - { name: citation, label: Citation, type: rich-text, required: true, description: Shown exactly as written., options: { media: false } }
+      - { name: link, label: Link, type: string, description: 'Optional. PubMed, DOI or journal page.' }
+
+  - name: research
+    label: Research areas
+    icon: Microscope
+    type: collection
+    path: content/research
+    format: yaml
+    filename: '{fields.menu_label}.yml'
+    create: { label: Add research area }
+    operations: { rename: false }
+    view:
+      primary: title
+      fields: [order, menu_label, title]
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Title, type: text, required: true }
+      - { name: menu_label, label: Short name for the menu, type: string, required: true }
+      - { name: order, label: Position on the page, type: number, required: true, description: 1 comes first. }
+      - name: home
+        label: Home page panel
+        type: object
+        collapsible: { collapsed: true, summary: Home page panel }
+        fields:
+          - { name: summary, label: Short description, type: rich-text, options: { media: false } }
+          - { name: style, component: picture_style }
+          - { name: height, component: picture_height }
+          - { name: figures, component: figure_list, list: { collapsible: { collapsed: true, summary: '{index}. {caption}' } } }
+      - name: sections
+        label: Research page text and pictures
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: 'Part {index}' }
+        fields:
+          - { name: text, label: Text, type: rich-text, options: { media: false } }
+          - { name: style, component: picture_style }
+          - { name: height, component: picture_height }
+          - name: groups
+            label: Picture groups
+            type: object
+            description: Pictures in the same group sit together under one heading.
+            list:
+              collapsible: { collapsed: true, summary: 'Group {index} {label}' }
+            fields:
+              - { name: label, label: Heading, type: string, description: 'Optional, such as Experiment or Model.' }
+              - { name: figures, component: figure_list, list: { collapsible: { collapsed: true, summary: '{index}. {caption}' } } }
+      - name: ongoing
+        label: Ongoing projects
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{index}. {title}' }
+        fields:
+          - { name: title, label: Project, type: string, required: true, description: 'Put *stars* around words for italics.' }
+          - { name: note, label: Note, type: string, description: 'Optional, such as the funding or status.' }
+
+  - name: people
+    label: People
+    icon: UserGroup
+    type: group
+    items:
+      - name: team
+        label: Students and team
+        type: file
+        path: content/team.yml
+        operations: false
+        fields:
+          - name: members
+            label: Team members, in the order shown
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{name}' }
+            fields:
+              - { name: name, label: Name, type: string, required: true, description: 'As it should appear, such as Jane Doe ’27 (she/her).' }
+              - { name: details, label: Program and goals, type: text, description: One item per line. }
+              - { name: photo, label: Photo, type: image, description: Initials are shown until there is a photo. }
+              - name: photo_focus
+                label: Part of the photo to keep
+                type: select
+                default: middle
+                description: Photos are cropped to a square.
+                options:
+                  values:
+                    - { value: top, label: Top }
+                    - { value: upper, label: A little above the middle }
+                    - { value: middle, label: Middle }
+                    - { value: lower, label: Lower }
+      - name: pi
+        label: Principal investigator
+        type: file
+        path: content/pi.yml
+        operations: false
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: pronouns, label: Pronouns, type: string }
+          - { name: photo, label: Photo, type: image }
+          - { name: home_titles, label: Titles on the home page, type: string, list: true }
+          - { name: titles, label: Titles on the People page, type: string, list: true }
+          - { name: cv, label: Link to CV, type: string }
+          - { name: scholar, label: Link to Google Scholar, type: string }
+          - { name: profile, label: Link to faculty profile, type: string }
+          - { name: bio, label: Biography, type: rich-text, options: { media: false } }
+      - name: collaborators
+        label: Collaborators
+        type: file
+        path: content/collaborators.yml
+        operations: false
+        fields:
+          - name: collaborators
+            label: Collaborators, in the order shown
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{name}' }
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - { name: role, label: Role, type: string }
+              - { name: link, label: Link to profile, type: string }
+              - { name: on_home, label: Also show on the home page, type: boolean }
+
+  - name: site
+    label: Home page and contact
+    icon: Home01
+    type: file
+    path: content/site.yml
+    operations: false
+    fields:
+      - { name: subtitle, label: Line under the Hou Lab title, type: string, required: true }
+      - { name: about, label: About, type: rich-text, required: true, options: { media: false } }
+      - { name: contact_email, label: Contact email, type: string, required: true }
+      - { name: join_title, label: Heading at the bottom of every page, type: string }
+      - { name: join_text, label: Text at the bottom of every page, type: rich-text, options: { media: false } }
+      - { name: affiliations, label: Affiliations, type: string, list: true }
+      - { name: hide_from_search, label: Hide the site from Google, type: boolean, description: Turn this off when the new site replaces the old one. }

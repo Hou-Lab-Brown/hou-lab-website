@@ -1,0 +1,45 @@
+members:
+  - name: Mingxin Liu (he/him)
+    details: |-
+      Sc.M. Biotechnology, Brown University
+      Future goal: Attend graduate program in Computational Biology/Bioinformatics
+  - name: Andrew Ni ’26 (he/him)
+    details: |-
+      Sc.B. in Neuroscience & Sc.B. in Computational Biology, Brown University
+      Aspiring MD-PhD physician-scientist, with interests in neuroscience, oncology, omics, and deep learning.
+    photo: /images/andrew-ni.jpg
+    photo_focus: upper
+  - name: Hannah Chang ’26 (she/her)
+    details: |-
+      B.H.S. Biology, Health, and Society, University of Michigan
+      Future goal: going to medical school
+    photo: /images/hannah-chang.jpg
+    photo_focus: middle
+  - name: Maxine Baghdadi ’26 (she/hers)
+    details: |-
+      Sc.M. Data Science, Brown University
+      Future goal: Working in health-tech to build wearable tools and technology that improve diagnosis, treatment and day-to-day management of chronic health conditions
+    photo: /images/maxine-baghdadi.jpg
+    photo_focus: middle
+  - name: Julien Song (she/her)
+    details: |-
+      Brown University ’26 Sc.B. Biology – Biomedical Informatics & Data Fluency Certificate
+      Goal: graduate school in health informatics
+    photo: /images/julien-song.jpg
+    photo_focus: middle
+  - name: Jesus Hidalgo ’28 (he/him)
+    details: |-
+      Sc.B. Mechanical Engineering, Brown University
+      In the future, I plan to attend graduate school
+  - name: Jonathan Ryu ’28 (he/him)
+    details: |-
+      Sc.B. in Mechanical Engineering, Brown University
+      Future goal: Going into industry (tech or environmental)
+  - name: Gianna Miller
+    details: ''
+  - name: Arpit Dang
+    details: ''
+  - name: Shiven Sasipalli
+    details: ''
+  - name: Averroes Tirtosuharto
+    details: ''

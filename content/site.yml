@@ -1,0 +1,10 @@
+subtitle: Computational modeling and analysis of tumor biology
+about: In the Brain Tumor Computational Laboratory, we will establish computational and machine learning algorithms, along with experimental protocols, to study the tumor growth and diffusion in glioblastoma patients under brachytherapy. Our objective is to provide accurate, patient-specific estimates of tumor progression, aiding physicians and oncologists in optimizing treatment more effectively. These computational tools can be further developed to simulate tumor progression under various treatment modalities, offering a versatile platform that could inspire the development of novel treatment strategies for glioblastoma and other cancers.
+contact_email: Chieh_hou@brown.edu
+join_title: Looking for students
+join_text: Looking for Master and undergraduate students majoring in bioinformatics, data science, biology, bioengineering, mechanical engineering, biophysics. Please email [Chieh_hou@brown.edu](mailto:Chieh_hou@brown.edu) to discuss the projects.
+affiliations:
+- 'Hou Lab: Brain Tumor Computational Laboratory'
+- Department of Neurosurgery, Brown University
+- COBRE Center for Computational Biology of Human Disease (CBHD), Brown University
+hide_from_search: true

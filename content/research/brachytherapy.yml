@@ -1,0 +1,26 @@
+title: Study cell migration in brachytherapy
+menu_label: Brachytherapy
+order: 1
+home:
+  summary: Brachytherapy is a form of surgically administered radiotherapy involving the implant of radioactive seeds into target regions with tumor infiltration. This localized approach affords the delivery of higher radiation doses than can be safely achieved through external beam radiation therapy (EBRT). Further development of brachytherapy as a glioblastoma therapeutic platform requires a fundamental understanding of its biologic effects.
+  style: photos
+  height: 300
+  figures:
+  - image: /images/research-day-2025-poster.jpg
+    caption: Brown University Health Annual Research Day, 2025
+    alt: Two lab members beside the brachytherapy and temozolomide poster
+sections:
+- text: Glioblastoma is the most common form of brain cancer in adults and remains one of the deadliest of human cancers. Brachytherapy is a form of surgically administered radiotherapy involving the implant of radioactive seeds into target regions with tumor infiltration. This localized approach affords the delivery of higher radiation doses than can be safely achieved through external beam radiation therapy (EBRT). Further development of brachytherapy as a glioblastoma therapeutic platform requires a fundamental understanding of its biologic effects.
+  style: photos
+  height: 360
+  groups:
+  - label: ''
+    figures:
+    - image: /images/research-day-2025-poster.jpg
+      caption: Brown University Health Annual Research Day, 2025
+      alt: Two lab members beside the brachytherapy and temozolomide poster
+ongoing:
+- title: Computational prediction of tumor progression in brachytherapy
+  note: Research Project Leader (RPL) Award, COBRE CBHD, 2025
+- title: Integrating Brachytherapy and Temozolomide to Enhance Therapeutic Efficacy in Glioblastoma
+  note: ''
